@@ -1,0 +1,48 @@
+                                    precision    recall  f1-score   support
+
+                     Document Name       0.96      0.99      0.97        76
+                           Parties       0.89      0.99      0.94        76
+                    Agreement Date       0.60      0.97      0.74        72
+                    Effective Date       0.71      0.08      0.15        60
+                   Expiration Date       0.81      0.92      0.86        65
+                      Renewal Term       0.62      0.57      0.59        23
+Notice Period To Terminate Renewal       0.44      0.58      0.50        12
+                     Governing Law       1.00      0.97      0.98        64
+               Most Favored Nation       1.00      0.29      0.44         7
+                       Non-Compete       0.59      0.87      0.70        15
+                       Exclusivity       0.50      0.45      0.47        29
+           No-Solicit Of Customers       1.00      0.33      0.50         3
+ Competitive Restriction Exception       0.64      0.54      0.58        13
+           No-Solicit Of Employees       0.67      1.00      0.80         6
+                 Non-Disparagement       0.67      0.50      0.57         4
+       Termination For Convenience       0.86      0.93      0.89        27
+                    Rofr/Rofo/Rofn       0.53      0.67      0.59        12
+                 Change Of Control       0.67      0.82      0.73        22
+                   Anti-Assignment       0.92      0.93      0.93        61
+            Revenue/Profit Sharing       0.81      0.92      0.86        24
+                Price Restrictions       0.00      0.00      0.00         2
+                Minimum Commitment       0.70      0.76      0.73        21
+                Volume Restriction       0.82      0.69      0.75        13
+           Ip Ownership Assignment       0.76      0.96      0.85        23
+                Joint Ip Ownership       0.75      0.75      0.75         8
+                     License Grant       0.63      0.44      0.52        43
+          Non-Transferable License       0.54      0.78      0.64        18
+        Affiliate License-Licensor       0.00      0.00      0.00         3
+        Affiliate License-Licensee       0.50      0.20      0.29        10
+ Unlimited/All-You-Can-Eat-License       0.00      0.00      0.00         2
+  Irrevocable Or Perpetual License       0.50      0.77      0.61        13
+                Source Code Escrow       0.00      0.00      0.00         3
+         Post-Termination Services       0.71      0.81      0.76        31
+                      Audit Rights       0.95      0.97      0.96        38
+                Uncapped Liability       0.58      0.61      0.59        18
+                  Cap On Liability       0.77      0.75      0.76        44
+                Liquidated Damages       0.75      0.75      0.75         8
+                 Warranty Duration       0.56      0.50      0.53        10
+                         Insurance       0.96      1.00      0.98        26
+               Covenant Not To Sue       0.79      0.92      0.85        12
+           Third Party Beneficiary       1.00      1.00      1.00         3
+                              NONE       0.97      0.95      0.96       827
+
+                          accuracy                           0.86      1847
+                         macro avg       0.67      0.66      0.64      1847
+                      weighted avg       0.86      0.86      0.84      1847

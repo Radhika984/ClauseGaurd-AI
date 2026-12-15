@@ -1,0 +1,7 @@
+{
+  "kind": "legal_bert",
+  "model_name": "nlpaueb/legal-bert-base-uncased",
+  "max_length": 256,
+  "recovered_after_training": true,
+  "note": "Reconstructed inference configuration. Original training history was not recovered."
+}

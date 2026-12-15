@@ -1,0 +1,59 @@
+{
+ "config": {
+  "ratio": 1.0,
+  "min_chars": 20,
+  "max_chars": 2000,
+  "n_length_bins": 10,
+  "max_per_contract": 40,
+  "seed": 42
+ },
+ "target_none_rows": 6702,
+ "selected_none_rows": 6032,
+ "length_bin_edges": [
+  1.0,
+  17.0,
+  27.0,
+  88.0,
+  146.0,
+  190.5,
+  243.0,
+  306.7000000000007,
+  391.0,
+  552.9000000000005,
+  2780.0
+ ],
+ "quota_per_bin": [
+  670,
+  668,
+  665,
+  670,
+  678,
+  667,
+  673,
+  669,
+  671,
+  671
+ ],
+ "taken_per_bin": [
+  0,
+  668,
+  665,
+  670,
+  678,
+  667,
+  673,
+  669,
+  671,
+  671
+ ],
+ "bins_with_shortfall": [
+  0
+ ],
+ "counts": {
+  "segments_considered": 59616,
+  "excluded_same_text_as_positive": 269,
+  "excluded_overlaps_annotation": 6321,
+  "excluded_duplicate_none_text": 6150,
+  "candidates": 46876
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "embedding",
+  "encoder_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "C": 10.0,
+  "c_grid_val_macro_f1": {
+    "1.0": 0.5150482854368195,
+    "10.0": 0.5158608876239342,
+    "100.0": 0.49136899281471275
+  },
+  "class_weight_power": 0.5,
+  "seed": 42
+}

@@ -1,0 +1,13 @@
+# Secrets (both files contain a real API key)
+.env
+.env.example
+
+# Python caches
+__pycache__/
+.pytest_cache/
+
+# Model weights over GitHub's 100 MB file limit (kept locally)
+models/legal_bert/model.safetensors
+models/legal_bert_recovered/model.safetensors
+checkpoints/legal_bert/best/model.safetensors
+checkpoints/legal_bert/best_backup/model.safetensors
