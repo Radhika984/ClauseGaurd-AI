@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClauseGuard AI · Contract Review</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6l-8-3Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5l8 8-9 9-8-8Z"/><circle cx="8.5" cy="8.5" r="1.4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1.2"/><rect x="15" y="4" width="6" height="5" rx="1.2"/><rect x="9" y="15" width="6" height="5" rx="1.2"/><path d="M9 6.5h6M18 9v3H12v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.7v.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo"><svg><use href="#i-shield"/></svg><b>§</b></span>
+      <span class="brand-text"><strong>ClauseGuard</strong><em>AI</em></span>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <p class="nav-label">Workspace</p>
+      <a href="#upload" class="active"><svg><use href="#i-upload"/></svg>New analysis</a>
+      <a href="#summary" class="needs-result"><svg><use href="#i-grid"/></svg>Overview</a>
+      <a href="#risk" class="needs-result"><svg><use href="#i-alert"/></svg>Risk screening<span class="badge" id="nav-flags"></span></a>
+      <a href="#types-panel" class="needs-result"><svg><use href="#i-tag"/></svg>Clause types</a>
+      <a href="#clauses-panel" class="needs-result"><svg><use href="#i-list"/></svg>Clause units</a>
+      <a href="#pipeline" class="needs-result"><svg><use href="#i-flow"/></svg>Pipeline</a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="status" id="status">
+        <span class="dot" id="status-dot"></span>
+        <div><strong id="status-text">Checking backend…</strong><small id="status-sub">FastAPI service</small></div>
+      </div>
+      <p>Research prototype. Not legal advice.</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="pagehead">
+      <div>
+        <p class="crumb">Workspace <span>/</span> Contract review</p>
+        <h1>Contract Review</h1>
+        <p class="lede">Extract a contract's text, classify every clause unit into the 41 CUAD categories and screen its
+          wording with transparent rules. Every finding links back to the source sentence.</p>
+      </div>
+    </header>
+
+    <section class="card upload" id="upload" aria-label="Upload a contract">
+      <label class="dropzone" id="dropzone" for="file-input">
+        <input type="file" id="file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <span class="dz-icon"><svg><use href="#i-upload"/></svg></span>
+        <span class="dz-title" id="dz-title">Drop a contract here, or <u>browse files</u></span>
+        <span class="dz-hint">PDF or DOCX · processed in memory, not stored</span>
+      </label>
+      <div class="filebar" id="filebar" hidden>
+        <span class="file-icon"><svg><use href="#i-file"/></svg></span>
+        <div class="file-meta"><strong id="file-name"></strong><small id="file-size"></small></div>
+        <button type="button" class="icon-btn" id="reset-btn" title="Remove file" aria-label="Remove file"><svg><use href="#i-x"/></svg></button>
+        <button type="button" class="btn" id="analyze-btn" disabled>Analyze contract</button>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <div class="steps">
+          <span class="step" data-step="0">Extracting text</span>
+          <span class="step" data-step="1">Classifying clauses</span>
+          <span class="step" data-step="2">Screening rules</span>
+        </div>
+        <div class="bar"><span></span></div>
+        <p id="progress-text">Analyzing…</p>
+      </div>
+      <div class="error" id="error" role="alert" hidden></div>
+    </section>
+
+    <div id="results" hidden>
+      <section class="card summary" id="summary" aria-label="Analysis overview">
+        <div class="doc-head">
+          <span class="doc-icon"><svg><use href="#i-file"/></svg></span>
+          <div class="doc-title">
+            <h2 id="sum-file"></h2>
+            <p id="sum-meta"></p>
+          </div>
+          <span class="model-chip" id="model-chip"></span>
+        </div>
+        <dl class="kpis" id="stats"></dl>
+        <div class="composition">
+          <div class="comp-bar" id="comp-bar"></div>
+          <div class="comp-legend" id="comp-legend"></div>
+        </div>
+        <p class="sum-sentence" id="sum-sentence"></p>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" id="risk" aria-labelledby="flags-title">
+          <div class="card-head">
+            <div><h2 id="flags-title">Risk screening</h2><p>Rule-based prompts for human review, not legal conclusions.</p></div>
+          </div>
+          <div class="sev-tally" id="sev-tally"></div>
+          <div id="flags"></div>
+          <p class="foot-note"><svg><use href="#i-info"/></svg>A missing flag does not mean a clause is safe; rules cannot detect clauses that are absent.</p>
+        </section>
+
+        <section class="card" id="types-panel" aria-labelledby="types-title">
+          <div class="card-head">
+            <div><h2 id="types-title">Clause types detected</h2><p>Select a type to filter the clause table.</p></div>
+            <span class="pill" id="types-count"></span>
+          </div>
+          <ul class="type-list" id="types"></ul>
+        </section>
+      </div>
+
+      <section class="card" id="clauses-panel" aria-labelledby="clauses-title">
+        <div class="card-head">
+          <div><h2 id="clauses-title">Clause units</h2><p id="clauses-shown"></p></div>
+          <div class="filters">
+            <label for="filter" class="visually-hidden">Filter clause units</label>
+            <select id="filter"></select>
+            <label class="search"><svg><use href="#i-search"/></svg>
+              <input type="search" id="search" placeholder="Search clause text" aria-label="Search clause text"></label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clause-table">
+            <thead><tr><th class="col-type">Clause type</th><th>Text</th><th class="col-conf">Confidence</th><th class="col-loc">Location</th></tr></thead>
+            <tbody id="clauses"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-ghost more" id="more-btn" hidden>Show more</button>
+      </section>
+
+      <section class="card" id="pipeline" aria-labelledby="details-title">
+        <div class="card-head"><div><h2 id="details-title">Pipeline</h2><p>Agents executed for this contract, as reported by the backend.</p></div></div>
+        <ol class="timeline" id="trace"></ol>
+        <div class="grid-2 notes">
+          <div><h3>Notes from the backend</h3><ul class="plain" id="warnings"></ul></div>
+          <div><h3>Not yet in this application</h3><ul class="chips" id="pending"></ul></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">ClauseGuard AI · research prototype for academic evaluation. Clause labels are model predictions and screening
+      flags are text-pattern matches; neither is legal advice.</footer>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

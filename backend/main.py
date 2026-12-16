@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.staticfiles import StaticFiles
 from backend.agents.orchestrator import PLANNED_AGENTS, Orchestrator
 from backend.config import get_settings
 from backend.schemas.analysis import AnalysisResult
@@ -27,6 +28,11 @@ app = FastAPI(
         "Not legal advice."
     ),
 )
+
+# Dashboard UI (static files; same origin as the API, so no CORS needed).
+_FRONTEND_DIR = settings.project_root / "frontend"
+if _FRONTEND_DIR.is_dir():
+    app.mount("/ui", StaticFiles(directory=_FRONTEND_DIR, html=True), name="ui")
 
 
 @lru_cache(maxsize=1)
