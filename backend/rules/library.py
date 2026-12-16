@@ -22,7 +22,10 @@ RULES = (
         "really leaves liability uncapped, exposure could be open-ended. Check whether a cap exists elsewhere in "
         "the contract and which party's liability this refers to.",
         (P(r"\bunlimited\b", r"\buncapped\b", r"\bno\s+(?:limit|cap|limitation|ceiling|maximum)\b",
-           r"\bwithout\s+(?:any\s+)?(?:limit|limitation|cap)\b"),
+           # 'without limitation' counts only when it qualifies liability/damages directly; the list idiom
+           # 'including (,) without limitation' is ignored (it caused every CUAD hit of this rule).
+           r"\b(?:liab(?:le|ility|ilities)|damages|losses)\s+(?:(?!including\b)\w+\s+){0,3}?"
+           r"without\s+(?:any\s+)?(?:limit|limitation|cap)\b"),
          P(r"\bliabilit(?:y|ies)\b", r"\bdamages\b", r"\blosses\b")),
         P(r"\bfraud\w*\b", r"\bdeath\b", r"\bpersonal\s+injury\b", r"\bwil+ful\b", r"\bgross\s+negligence\b",
           r"\bnot\s+(?:be\s+)?(?:unlimited|uncapped)\b"),

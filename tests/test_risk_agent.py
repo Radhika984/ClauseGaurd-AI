@@ -8,7 +8,8 @@ from backend.schemas.document import Provenance
 
 MATCH = {
     "LIAB-UNCAPPED-01": ["The Supplier's liability under this Agreement shall be unlimited.",
-                         "Customer shall be liable for all damages without limitation."],
+                         "Customer shall be liable for all damages without limitation.",
+                         "Liability shall be unlimited, including without limitation for lost profits."],
     "INDEM-BROAD-01": ["Vendor shall indemnify and hold harmless Client from any and all claims, losses and damages.",
                        "Customer will indemnify Provider against all claims regardless of fault."],
     "TERM-UNILATERAL-01": ["Company may terminate this Agreement at any time for any reason.",
@@ -22,7 +23,9 @@ MATCH = {
 NO_MATCH = {
     "LIAB-UNCAPPED-01": ["Liability shall not exceed the fees paid in the prior twelve months.",
                          "Nothing in this Agreement limits liability for fraud or death, which is unlimited.",
-                         "Users may create an unlimited number of accounts."],
+                         "Users may create an unlimited number of accounts.",
+                         "Neither party shall be liable for consequential damages, including without limitation lost profits.",
+                         "IN NO EVENT SHALL VENDOR BE LIABLE FOR INDIRECT DAMAGES INCLUDING WITHOUT LIMITATION LOST DATA."],
     "INDEM-BROAD-01": ["Each party shall indemnify the other to the extent caused by its negligence.",
                        "Vendor shall indemnify Client against any and all claims, subject to the limitation of liability."],
     "TERM-UNILATERAL-01": ["Either party may terminate this Agreement at any time upon 30 days notice.",
